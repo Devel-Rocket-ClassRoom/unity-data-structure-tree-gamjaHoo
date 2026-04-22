@@ -16,12 +16,23 @@ public class BSTVisualizer : MonoBehaviour
 
     private BinarySearchTree<int, string> bst;
     private List<GameObject> spawned = new();
+    private LayoutMode lastLayoutMode;
 
     private void Start()
     {
         bst = new BinarySearchTree<int, string>();
         foreach (var k in keys) bst.Add(k, k.ToString());
+        lastLayoutMode = layoutMode;
         Visualize();
+    }
+
+    private void Update()
+    {
+        if (layoutMode != lastLayoutMode)
+        {
+            lastLayoutMode = layoutMode;
+            Visualize();
+        }
     }
 
     private void Visualize()
@@ -33,7 +44,7 @@ public class BSTVisualizer : MonoBehaviour
         {
             LayoutMode.Pow        => ComputePow(bst.Root),
             LayoutMode.LevelOrder => ComputeLevelOrder(bst.Root),
-            // _                     => ComputeInOrder(bst.Root),
+            _                     => ComputeInOrder(bst.Root),
         };
 
         DrawEdges(bst.Root, positions);
@@ -57,45 +68,45 @@ public class BSTVisualizer : MonoBehaviour
 
     private Dictionary<TreeNode<int, string>, Vector2> ComputeLevelOrder(TreeNode<int, string> root)
     {
-        // ·¹º§º°·Î ³ëµå¸¦ ¹­À» ¸®½ºÆ®
-        // BFS¿ë Å¥, ·çÆ® ¸ÕÀú ³Ö±â
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½å¸¦ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
+        // BFSï¿½ï¿½ Å¥, ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ ï¿½Ö±ï¿½
         var dict = new Dictionary<TreeNode<int, string>, Vector2>();
         var levels = new List<List<TreeNode<int, string>>>();
         var queue = new Queue<TreeNode<int, string>>();
         queue.Enqueue(root);
 
-        // Å¥°¡ ºô ¶§±îÁö ¹Ýº¹
+        // Å¥ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ýºï¿½
         while (queue.Count > 0)
         {
-            // ÇöÀç ·¹º§ ³ëµå ¼ö¸¦ ¹Ì¸® ÀúÀå (·çÇÁ Áß¿¡ Å¥¿¡ ÀÚ½ÄÀÌ Ãß°¡µÇ¹Ç·Î)
-            // ÇöÀç ·¹º§ ³ëµåµéÀ» ´ãÀ» ¸®½ºÆ®
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½ï¿½ï¿½ ï¿½ß¿ï¿½ Å¥ï¿½ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½ï¿½Ç¹Ç·ï¿½)
+            // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®
             int Count = queue.Count;
             //var node = queue.Dequeue();
             var level = new List<TreeNode<int, string>>();
 
             for (int i = 0; i < Count; i++)
             {
-                // ÇöÀç ·¹º§ ³ëµå ¼ö¸¸Å­¸¸ ²¨³»±â
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Å­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
                 var node = queue.Dequeue();
-                // ²¨³½ ³ëµå¸¦ ÇöÀç ·¹º§ ¸®½ºÆ®¿¡ Ãß°¡
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½å¸¦ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ß°ï¿½
                 level.Add(node);
-                // ¿ÞÂÊ ÀÚ½Ä ÀÖÀ¸¸é Å¥¿¡ Ãß°¡
+                // ï¿½ï¿½ï¿½ï¿½ ï¿½Ú½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¥ï¿½ï¿½ ï¿½ß°ï¿½
                 if (node.Left != null)
                 {
                     queue.Enqueue(node.Left);
                 }
-                // ¿À¸¥ÂÊ ÀÚ½Ä ÀÖÀ¸¸é Å¥¿¡ Ãß°¡
+                // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ú½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¥ï¿½ï¿½ ï¿½ß°ï¿½
                 if (node.Right != null)
                 {
                     queue.Enqueue(node.Right);
                 }
-                // ¿Ï¼ºµÈ ·¹º§ ¸®½ºÆ®¸¦ levels¿¡ Ãß°¡
+                // ï¿½Ï¼ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ levelsï¿½ï¿½ ï¿½ß°ï¿½
             }
             levels.Add(level);
         }
-        // levels¸¦ ¼øÈ¸ÇÏ¸ç °¢ ·¹º§ ³ëµåµéÀÇ ÁÂÇ¥ °è»ê
-        // ÀÌ ·¹º§ ÀüÃ¼ ³ÊºñÀÇ Àý¹Ý ¡æ startX (Áß¾Ó Á¤·Ä)
-        // °¢ ³ëµå¿¡ (startX + i * spacing, -depth * levelHeight) ¹èÁ¤
+        // levelsï¿½ï¿½ ï¿½ï¿½È¸ï¿½Ï¸ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ç¥ ï¿½ï¿½ï¿½
+        // ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½Ã¼ ï¿½Êºï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ startX (ï¿½ß¾ï¿½ ï¿½ï¿½ï¿½ï¿½)
+        // ï¿½ï¿½ ï¿½ï¿½å¿¡ (startX + i * spacing, -depth * levelHeight) ï¿½ï¿½ï¿½ï¿½
         Debug.Log(levels.Count);
         for (int j = 0; j < levels.Count; j++)
         {
@@ -107,7 +118,22 @@ public class BSTVisualizer : MonoBehaviour
         return dict;
     }
 
-     
+    private Dictionary<TreeNode<int, string>, Vector2> ComputeInOrder(TreeNode<int, string> root)
+    {
+        var dict = new Dictionary<TreeNode<int, string>, Vector2>();
+        int xIndex = 0;
+        PlaceInOrder(dict, root, 0, ref xIndex);
+        return dict;
+    }
+
+    private void PlaceInOrder(Dictionary<TreeNode<int, string>, Vector2> dict, TreeNode<int, string> node, int depth, ref int xIndex)
+    {
+        if (node == null) return;
+        PlaceInOrder(dict, node.Left, depth + 1, ref xIndex);
+        dict[node] = new Vector2(xIndex * nodeSpacing, -depth * levelHeight);
+        xIndex++;
+        PlaceInOrder(dict, node.Right, depth + 1, ref xIndex);
+    }
 
     private void SpawnNode(TreeNode<int, string> node, Vector2 pos)
     {

@@ -555,7 +555,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 650ecc5bfabeb4d47a2effdbdcfc0662, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BSTVisualizer
-  layoutMode: 1
+  layoutMode: 2
   levelHeight: 5
   nodeSpacing: 3
   powInitialHalfWidth: 6
