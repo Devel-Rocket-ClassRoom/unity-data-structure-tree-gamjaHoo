@@ -1,0 +1,68 @@
+# =========================
+# Unity
+# =========================
+
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+UserSettings/
+
+# MemoryCaptures
+MemoryCaptures/
+
+# Asset meta data (선택적으로 유지)
+# *.meta  ← ❗ 이건 무시하면 안 됨 (Unity 필수)
+
+# Auto-generated VS/MD/Consulo solution and project files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# Visual Studio cache
+.vs/
+
+# Rider
+.idea/
+
+# VSCode
+.vscode/
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Crash reports
+sysinfo.txt
+
+# =========================
+# Unity Addressables / AssetBundles (선택)
+# =========================
+ServerData/
+
+# =========================
+# Builds
+# =========================
+*.apk
+*.aab
+*.unitypackage
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Others
+# =========================
+*.pid
+*.stacktrace
